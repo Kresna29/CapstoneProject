@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CareerMatch AI — Asisten karier cerdas untuk mahasiswa dan fresh graduate Indonesia" />
+  <title>CareerMatch AI — Platform Karier Cerdas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app-wrapper">
+
+  <!-- ══════════════════════════════════════════════════════
+       SIDEBAR
+       ══════════════════════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Navigasi utama">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🎯</div>
+        <div class="brand-text">
+          <h1>CareerMatch AI</h1>
+          <span>Platform Karier Cerdas</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-label">Menu Utama</div>
+
+      <div class="nav-item active" data-page="dashboard" role="button" tabindex="0" aria-current="page">
+        <span class="nav-icon" aria-hidden="true">🏠</span>
+        <span class="nav-text">Dashboard</span>
+      </div>
+
+      <div class="nav-item" data-page="cv" role="button" tabindex="0">
+        <span class="nav-icon" aria-hidden="true">📄</span>
+        <span class="nav-text">CV Analyzer</span>
+      </div>
+
+      <div class="nav-item" data-page="jobs" role="button" tabindex="0">
+        <span class="nav-icon" aria-hidden="true">💼</span>
+        <span class="nav-text">Job Matching</span>
+        <span class="nav-badge" id="nav-job-badge">0 match</span>
+      </div>
+
+      <div class="nav-item" data-page="skills" role="button" tabindex="0">
+        <span class="nav-icon" aria-hidden="true">📈</span>
+        <span class="nav-text">Skill Gap Analysis</span>
+      </div>
+
+      <div class="nav-label">Profil</div>
+
+      <div class="nav-item" data-page="profile" role="button" tabindex="0">
+        <span class="nav-icon" aria-hidden="true">👤</span>
+        <span class="nav-text">Career Profile</span>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-card" role="button" tabindex="0" aria-label="Profil pengguna">
+        <div class="user-avatar" id="sidebar-avatar" aria-hidden="true">A</div>
+        <div class="user-info">
+          <div class="u-name" id="sidebar-name">Andi Pratama</div>
+          <div class="u-role">Fresh Graduate · UI</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ══════════════════════════════════════════════════════
+       MAIN
+       ══════════════════════════════════════════════════════ -->
+  <main class="main-content" id="main-content">
+
+    <!-- ── Top Bar ── -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <button class="btn-icon hamburger" id="hamburger" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="sidebar">☰</button>
+        <h2 class="page-title" id="topbar-title">Dashboard</h2>
+        <div class="topbar-breadcrumb" id="topbar-breadcrumb" aria-label="Breadcrumb">
+          <span class="sep">›</span>
+          <span id="breadcrumb-label">Beranda</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="btn-icon" aria-label="Notifikasi" onclick="showToast('Tidak ada notifikasi baru', 'info')">🔔</button>
+        <button class="btn-icon" aria-label="Bantuan" onclick="showToast('CareerMatch AI v2.0 — Dibuat untuk mahasiswa Indonesia 🇮🇩', 'info', 4000)">❓</button>
+        <button class="btn btn-primary btn-sm" onclick="navigate('cv')">+ Analisis CV</button>
+      </div>
+    </header>
+
+    <!-- ── Page Content ── -->
+    <div class="page-content" role="main">
+
+      <!-- ════════════════════════════════════════════════
+           PAGE: DASHBOARD
+           ════════════════════════════════════════════════ -->
+      <section id="page-dashboard" class="page active" aria-label="Dashboard">
+
+        <!-- Welcome Banner -->
+        <div class="welcome-banner" role="region" aria-label="Sambutan">
+          <div class="welcome-text">
+            <h2 id="dash-greeting">Selamat datang! 👋</h2>
+            <p>Platform AI untuk membantu Anda menemukan karier yang tepat. Analisis CV, temukan lowongan cocok, dan identifikasi skill yang perlu ditingkatkan.</p>
+            <div class="welcome-actions">
+              <button class="welcome-btn-primary" onclick="navigate('cv')">🚀 Mulai Analisis CV</button>
+              <button class="welcome-btn-ghost" onclick="navigate('jobs')">💼 Lihat Lowongan</button>
+            </div>
+          </div>
+          <div class="welcome-art" aria-hidden="true">🎯</div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid" role="region" aria-label="Statistik profil">
+          <div class="stat-card sc-blue">
+            <div class="stat-icon blue" aria-hidden="true">📚</div>
+            <div class="stat-body">
+              <div class="stat-value" id="dash-skill-count">9</div>
+              <div class="stat-label">Skill Teridentifikasi</div>
+              <div class="stat-delta neutral">dari profil Anda</div>
+            </div>
+          </div>
+          <div class="stat-card sc-green">
+            <div class="stat-icon green" aria-hidden="true">✅</div>
+            <div class="stat-body">
+              <div class="stat-value" id="dash-match-count">—</div>
+              <div class="stat-label">Lowongan Cocok</div>
+              <div class="stat-delta up">≥ 60% kecocokan</div>
+            </div>
+          </div>
+          <div class="stat-card sc-teal">
+            <div class="stat-icon teal" aria-hidden="true">📊</div>
+            <div class="stat-body">
+              <div class="stat-value" id="dash-avg-score">—</div>
+              <div class="stat-label">Rata-rata Match Score</div>
+              <div class="stat-delta neutral">Top 5 lowongan</div>
+            </div>
+          </div>
+          <div class="stat-card sc-orange">
+            <div class="stat-icon orange" aria-hidden="true">🏆</div>
+            <div class="stat-body">
+              <div class="stat-value" id="dash-top-match">—</div>
+              <div class="stat-label">Match Tertinggi</div>
+              <div class="stat-delta up">lowongan terbaik</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+          <div class="dashboard-main">
+
+            <!-- Top Job Recommendations -->
+            <div class="card card-accent-blue">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">💼 Rekomendasi Lowongan Teratas</div>
+                  <div class="card-subtitle">Diurutkan berdasarkan kecocokan skill Anda</div>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="navigate('jobs')">Lihat Semua →</button>
+              </div>
+              <div id="dash-top-jobs">
+                <div class="empty-state" style="padding:20px 0">
+                  <div class="spinner" style="margin-bottom:12px"></div>
+                  <p>Memuat rekomendasi...</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Skill Overview -->
+            <div class="card card-accent-teal">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">⭐ Skill Terdaftar</div>
+                  <div class="card-subtitle">Tingkat profisiensi berdasarkan profil Anda</div>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="navigate('skills')">Skill Gap →</button>
+              </div>
+              <div id="top-skills-bars">
+                <div class="empty-state" style="padding:16px 0"><div class="spinner"></div></div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="dashboard-side">
+
+            <!-- Profile Completeness -->
+            <div class="card" id="profile-completeness">
+              <div style="padding:8px 0"><div class="spinner"></div></div>
+            </div>
+
+            <!-- Career Insights -->
+            <div class="card card-accent-indigo">
+              <div class="card-header">
+                <div class="card-title">💡 Career Insights</div>
+              </div>
+              <div id="insights-list" role="list"></div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card">
+              <div class="card-title" style="margin-bottom:14px">⚡ Quick Actions</div>
+              <div class="quick-actions">
+                <button class="btn btn-primary btn-full" onclick="navigate('cv')">📄 Analisis CV Saya</button>
+                <button class="btn btn-secondary btn-full" onclick="navigate('jobs')">🔍 Cari Lowongan</button>
+                <button class="btn btn-secondary btn-full" onclick="navigate('skills')">📈 Lihat Skill Gap</button>
+                <button class="btn btn-secondary btn-full" onclick="navigate('profile')">👤 Career Profile</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </section><!-- /page-dashboard -->
+
+
+      <!-- ════════════════════════════════════════════════
+           PAGE: CV ANALYZER
+           ════════════════════════════════════════════════ -->
+      <section id="page-cv" class="page" aria-label="CV Analyzer">
+
+        <!-- Page Header -->
+        <div class="cv-page-header">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap">
+            <div>
+              <div class="card-title" style="font-size:17px;margin-bottom:5px">📄 CV Analyzer</div>
+              <p style="font-size:13.5px;color:var(--text-muted);max-width:520px;line-height:1.6">
+                Masukkan informasi CV Anda untuk mendapatkan analisis mendalam, skor CV, dan saran perbaikan yang dipersonalisasi dari AI kami.
+              </p>
+            </div>
+            <div style="display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap">
+              <button class="btn btn-secondary" id="fill-sample-btn">📋 Isi Data Sampel</button>
+              <button class="btn btn-primary" id="analyze-btn">🔍 Analisis CV</button>
+            </div>
+          </div>
+
+          <!-- Upload Zone -->
+          <div class="upload-area" id="cv-upload-area" role="button" tabindex="0" aria-label="Area upload CV" style="margin-top:16px">
+            <div class="upload-icon" aria-hidden="true">📁</div>
+            <div class="upload-title">Seret & Lepas file CV di sini</div>
+            <div class="upload-sub">atau isi form di bawah secara manual &nbsp;·&nbsp; PDF, DOCX, TXT</div>
+          </div>
+        </div>
+
+        <!-- ── Input Form (full width) ── -->
+        <div class="card" style="margin-bottom:20px">
+          <div class="card-title" style="margin-bottom:18px">📝 Informasi Profil</div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="cv-name-input">Nama Lengkap</label>
+              <input class="form-input" id="cv-name-input" type="text" placeholder="Contoh: Budi Santoso" autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cv-email-input">Email</label>
+              <input class="form-input" id="cv-email-input" type="email" placeholder="budi@gmail.com" autocomplete="email" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="cv-uni-input">Universitas</label>
+              <input class="form-input" id="cv-uni-input" type="text" placeholder="Contoh: Universitas Indonesia" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cv-major-input">Jurusan / Program Studi</label>
+              <input class="form-input" id="cv-major-input" type="text" placeholder="Contoh: Teknik Informatika" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="cv-skills-input">
+                Skill & Keahlian
+                <span class="optional"> (pisahkan dengan koma)</span>
+              </label>
+              <textarea class="form-textarea" id="cv-skills-input" rows="3"
+                placeholder="Contoh: JavaScript, Python, React, SQL, Git, Figma, Machine Learning ..."></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cv-exp-input">Pengalaman Kerja / Magang</label>
+              <textarea class="form-textarea" id="cv-exp-input" rows="3"
+                placeholder="Contoh: Frontend Developer Intern di Gojek (2023)&#10;Data Analyst di Tokopedia (2022–2023)"></textarea>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label" for="cv-text-input">
+              Teks CV Lengkap
+              <span class="optional"> — opsional, untuk analisis lebih detail</span>
+            </label>
+            <textarea class="form-textarea" id="cv-text-input" rows="5"
+              placeholder="Tempel isi CV Anda di sini untuk mendapatkan analisis yang lebih akurat...&#10;&#10;Sertakan pendidikan, pengalaman, skill, pencapaian, dll."></textarea>
+          </div>
+
+          <div style="margin-top:18px">
+            <button class="btn btn-primary btn-full btn-lg" onclick="document.getElementById('analyze-btn').click()">
+              🔍 Analisis CV Saya Sekarang
+            </button>
+          </div>
+        </div>
+
+        <!-- ── Results Container (hidden until analysis runs) ── -->
+        <div id="cv-results-container" style="display:none">
+
+          <!-- Score Header -->
+          <div class="card cv-score-header" id="cv-score-header" style="margin-bottom:16px"></div>
+
+          <!-- 7-section grid -->
+          <div class="cv-sections-grid">
+
+            <!-- Section 1: Informasi Kandidat -->
+            <div class="cv-section-card">
+              <div class="cv-section-head">
+                <span class="cs-icon">👤</span>
+                <span class="cs-title">Informasi Kandidat</span>
+              </div>
+              <div class="cv-section-body" id="cv-info-body"></div>
+            </div>
+
+            <!-- Section 2: Pendidikan -->
+            <div class="cv-section-card">
+              <div class="cv-section-head">
+                <span class="cs-icon">🎓</span>
+                <span class="cs-title">Pendidikan</span>
+                <span class="cs-count badge badge-blue" id="cv-edu-count">0</span>
+              </div>
+              <div class="cv-section-body" id="cv-edu-body"></div>
+            </div>
+
+            <!-- Section 3: Pengalaman Kerja -->
+            <div class="cv-section-card">
+              <div class="cv-section-head">
+                <span class="cs-icon">💼</span>
+                <span class="cs-title">Pengalaman Kerja</span>
+                <span class="cs-count badge badge-blue" id="cv-exp-count">0</span>
+              </div>
+              <div class="cv-section-body" id="cv-exp-body"></div>
+            </div>
+
+            <!-- Section 4: Skill & Keahlian (spans full width) -->
+            <div class="cv-section-card span-2">
+              <div class="cv-section-head">
+                <span class="cs-icon">⭐</span>
+                <span class="cs-title">Skill & Keahlian</span>
+                <span class="cs-count badge badge-blue" id="cv-skill-count">0</span>
+              </div>
+              <div class="cv-section-body" id="cv-skill-body"></div>
+            </div>
+
+            <!-- Section 5: Kekuatan CV -->
+            <div class="cv-section-card">
+              <div class="cv-section-head">
+                <span class="cs-icon">✅</span>
+                <span class="cs-title">Kekuatan CV</span>
+                <span class="cs-count badge badge-green" id="cv-strength-count">0</span>
+              </div>
+              <div class="cv-section-body" id="cv-strength-body"></div>
+            </div>
+
+            <!-- Section 6: Area Perbaikan -->
+            <div class="cv-section-card">
+              <div class="cv-section-head">
+                <span class="cs-icon">⚠️</span>
+                <span class="cs-title">Area Perbaikan</span>
+                <span class="cs-count badge badge-yellow" id="cv-improve-count">0</span>
+              </div>
+              <div class="cv-section-body" id="cv-improve-body"></div>
+            </div>
+
+            <!-- Section 7: Rekomendasi Aksi (spans full width) -->
+            <div class="cv-section-card span-2">
+              <div class="cv-section-head">
+                <span class="cs-icon">💡</span>
+                <span class="cs-title">Rekomendasi Aksi</span>
+              </div>
+              <div class="cv-section-body" id="cv-rec-body"></div>
+            </div>
+
+          </div><!-- /cv-sections-grid -->
+        </div><!-- /cv-results-container -->
+
+      </section><!-- /page-cv -->
+
+
+      <!-- ════════════════════════════════════════════════
+           PAGE: JOB MATCHING
+           ════════════════════════════════════════════════ -->
+      <section id="page-jobs" class="page" aria-label="Job Matching">
+
+        <!-- Banner -->
+        <div class="jobs-banner">
+          <div style="position:relative;z-index:1">
+            <div class="jobs-banner-title">💼 Job Matching Cerdas</div>
+            <div class="jobs-banner-sub">Lowongan diurutkan berdasarkan kecocokan skill profil Anda. Klik kartu untuk melihat detail dan alasan rekomendasi.</div>
+          </div>
+          <div class="jobs-banner-count">
+            <div class="n" id="job-count">—</div>
+            <div class="l">lowongan tersedia</div>
+          </div>
+        </div>
+
+        <!-- Skill Legend -->
+        <div class="legend-bar" role="note" aria-label="Keterangan warna skill">
+          <span class="legend-label">Keterangan:</span>
+          <span class="skill-tag matched">✅ Skill Dimiliki</span>
+          <span class="skill-tag missing">❌ Perlu Dipelajari</span>
+          <span class="skill-tag partial">⚡ Nilai Tambah</span>
+          <span class="legend-note">Kartu dengan garis biru = Top 5 Rekomendasi</span>
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-bar" role="search" aria-label="Filter lowongan">
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input class="form-input" id="job-search" type="search" placeholder="Cari judul, perusahaan, atau skill..." aria-label="Cari lowongan" />
+          </div>
+          <select class="form-select" id="job-category" aria-label="Filter kategori" style="min-width:155px">
+            <option value="all">Semua Kategori</option>
+            <option value="Technology">Technology</option>
+            <option value="Data & Analytics">Data & Analytics</option>
+            <option value="Design">Design</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Business">Business</option>
+            <option value="Finance">Finance</option>
+            <option value="Product">Product</option>
+            <option value="Human Resources">Human Resources</option>
+          </select>
+          <select class="form-select" id="job-level" aria-label="Filter level" style="min-width:135px">
+            <option value="all">Semua Level</option>
+            <option value="Entry Level">Entry Level</option>
+            <option value="Junior">Junior</option>
+            <option value="Senior">Senior</option>
+          </select>
+          <button class="btn btn-secondary" onclick="clearJobFilters()">Reset</button>
+        </div>
+
+        <!-- Job List -->
+        <div id="job-list" role="list" aria-label="Daftar lowongan pekerjaan">
+          <div class="card" style="text-align:center;padding:44px">
+            <div class="spinner"></div>
+            <p style="margin-top:14px;color:var(--text-muted);font-size:13.5px">Memuat dan mencocokkan lowongan...</p>
+          </div>
+        </div>
+
+      </section><!-- /page-jobs -->
+
+
+      <!-- ════════════════════════════════════════════════
+           PAGE: SKILL GAP ANALYSIS
+           ════════════════════════════════════════════════ -->
+      <section id="page-skills" class="page" aria-label="Skill Gap Analysis">
+
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-card sc-blue">
+            <div class="stat-icon blue" aria-hidden="true">⭐</div>
+            <div class="stat-body">
+              <div class="stat-value" id="my-skill-count">—</div>
+              <div class="stat-label">Skill Dimiliki</div>
+              <div class="stat-delta neutral">dalam profil Anda</div>
+            </div>
+          </div>
+          <div class="stat-card sc-orange">
+            <div class="stat-icon orange" aria-hidden="true">🎯</div>
+            <div class="stat-body">
+              <div class="stat-value" id="gap-count">—</div>
+              <div class="stat-label">Total Skill Gap</div>
+              <div class="stat-delta neutral">perlu ditingkatkan</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:var(--danger-bg)" aria-hidden="true">🔴</div>
+            <div class="stat-body">
+              <div class="stat-value" id="gap-high-count">—</div>
+              <div class="stat-label">Prioritas Tinggi</div>
+              <div class="stat-delta neutral">sangat dibutuhkan</div>
+            </div>
+          </div>
+          <div class="stat-card sc-green">
+            <div class="stat-icon green" aria-hidden="true">🏢</div>
+            <div class="stat-body">
+              <div class="stat-value">20</div>
+              <div class="stat-label">Lowongan Dianalisis</div>
+              <div class="stat-delta up">dataset Indonesia</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-gap-layout">
+
+          <!-- ── Left Column ── -->
+          <div>
+            <!-- Skill Category Distribution -->
+            <div class="card card-accent-blue" style="margin-bottom:18px">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">📊 Distribusi Skill per Kategori</div>
+                  <div class="card-subtitle">Berapa skill yang Anda miliki per kategori</div>
+                </div>
+              </div>
+              <div id="skill-categories">
+                <div class="spinner" style="margin:20px auto"></div>
+              </div>
+              <div class="radar-chart-wrap">
+                <svg id="radar-svg" viewBox="0 0 200 200" width="200" height="200"
+                  role="img" aria-label="Radar chart distribusi skill per kategori"></svg>
+              </div>
+            </div>
+
+            <!-- Current Skills Proficiency -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">✅ Profisiensi Skill Saat Ini</div>
+                  <div class="card-subtitle">Estimasi tingkat penguasaan setiap skill</div>
+                </div>
+              </div>
+              <div id="my-skills-list">
+                <div class="spinner" style="margin:20px auto"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Right Column ── -->
+          <div>
+            <!-- Gap List -->
+            <div class="card card-accent-indigo" style="margin-bottom:18px">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">🎯 Skill yang Perlu Ditingkatkan</div>
+                  <div class="card-subtitle">Berdasarkan analisis 10 lowongan teratas Anda</div>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="navigate('jobs')">Lowongan →</button>
+              </div>
+              <div id="gap-list">
+                <div class="spinner" style="margin:20px auto"></div>
+              </div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="card card-accent-green">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">🗺️ Rekomendasi Pengembangan</div>
+                  <div class="card-subtitle">Jalur pembelajaran yang dipersonalisasi untuk Anda</div>
+                </div>
+              </div>
+              <div id="recommendations-list">
+                <div class="spinner" style="margin:20px auto"></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </section><!-- /page-skills -->
+
+
+      <!-- ════════════════════════════════════════════════
+           PAGE: CAREER PROFILE
+           ════════════════════════════════════════════════ -->
+      <section id="page-profile" class="page" aria-label="Career Profile">
+
+        <!-- Profile Hero -->
+        <div class="profile-hero" role="region" aria-label="Informasi profil">
+          <div id="profile-header">
+            <div class="spinner" style="margin:0 auto 12px"></div>
+          </div>
+        </div>
+
+        <!-- Action Bar -->
+        <div style="display:flex;gap:9px;margin-bottom:18px;flex-wrap:wrap" role="toolbar" aria-label="Aksi profil">
+          <button class="btn btn-primary" id="edit-profile-btn">✏️ Edit Profil</button>
+          <button class="btn btn-secondary" onclick="navigate('jobs')">💼 Lowongan Cocok</button>
+          <button class="btn btn-secondary" onclick="navigate('skills')">📈 Skill Gap</button>
+          <button class="btn btn-outline" onclick="showToast('Fitur download CV akan segera tersedia! 📄','info')">⬇️ Download CV</button>
+        </div>
+
+        <div class="profile-layout">
+
+          <!-- ── Left Column ── -->
+          <div>
+            <!-- Summary -->
+            <div class="card card-accent-blue" style="margin-bottom:18px">
+              <div class="card-title" style="margin-bottom:12px">📝 Ringkasan Profil</div>
+              <p id="profile-summary" style="font-size:13.5px;color:var(--text-mid);line-height:1.75">Memuat...</p>
+            </div>
+
+            <!-- Education -->
+            <div class="card" style="margin-bottom:18px">
+              <div class="card-title" style="margin-bottom:16px">🎓 Pendidikan</div>
+              <div id="profile-education">
+                <div class="spinner" style="margin:16px auto"></div>
+              </div>
+            </div>
+
+            <!-- Experience -->
+            <div class="card">
+              <div class="card-title" style="margin-bottom:16px">💼 Pengalaman Kerja</div>
+              <div id="profile-experience">
+                <div class="spinner" style="margin:16px auto"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Right Column ── -->
+          <div>
+            <!-- Skills -->
+            <div class="card card-accent-teal" style="margin-bottom:18px">
+              <div class="card-title" style="margin-bottom:12px">⭐ Skill & Keahlian</div>
+              <div class="skill-tags" id="profile-skills" style="margin-bottom:16px">
+                <div class="spinner" style="margin:0"></div>
+              </div>
+              <hr class="divider" style="margin:14px 0" />
+              <button class="btn btn-outline btn-sm btn-full" onclick="navigate('skills')">📊 Lihat Skill Gap Analysis</button>
+            </div>
+
+            <!-- Certifications -->
+            <div class="card" style="margin-bottom:18px">
+              <div class="card-title" style="margin-bottom:12px">🏅 Sertifikasi</div>
+              <div class="skill-tags" id="profile-certs"></div>
+            </div>
+
+            <!-- Languages -->
+            <div class="card" style="margin-bottom:18px">
+              <div class="card-title" style="margin-bottom:12px">🌐 Bahasa</div>
+              <div class="skill-tags" id="profile-languages"></div>
+            </div>
+
+            <!-- Job Match Results -->
+            <div class="card card-accent-indigo">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">🏆 Top Job Matches</div>
+                  <div class="card-subtitle">Hasil pencocokan profil Anda</div>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="navigate('jobs')">Semua →</button>
+              </div>
+              <div id="profile-match-results">
+                <div class="spinner" style="margin:16px auto"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section><!-- /page-profile -->
+
+    </div><!-- /.page-content -->
+  </main><!-- /.main-content -->
+
+</div><!-- /.app-wrapper -->
+
+<!-- ══════════════════════════════════════════════════════
+     JOB DETAIL SIDE PANEL
+     ══════════════════════════════════════════════════════ -->
+<div class="job-detail-panel" id="job-detail-panel"
+  role="dialog" aria-modal="true" aria-label="Detail Lowongan" aria-hidden="true">
+  <div class="panel-header" id="panel-header">
+    <button class="panel-close" onclick="closeJobDetail()" aria-label="Tutup panel detail">✕</button>
+  </div>
+  <div class="panel-body" id="panel-body"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     OVERLAY
+     ══════════════════════════════════════════════════════ -->
+<div class="overlay" id="overlay" role="presentation" aria-hidden="true"></div>
+
+<!-- ══════════════════════════════════════════════════════
+     TOAST NOTIFICATIONS
+     ══════════════════════════════════════════════════════ -->
+<div class="toast-container" id="toast-container" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
