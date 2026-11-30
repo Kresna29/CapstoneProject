@@ -146,8 +146,7 @@ Dataset berisi **20 lowongan kerja nyata** dari perusahaan teknologi dan korpora
 
 ## 👨‍💻 Dikembangkan Untuk
 
-Capstone Project — Machine Learning / AI
-Semester 7, Universitas Indonesia
+Capstone Project — Kresna Bayu W.
 
 ---
 
